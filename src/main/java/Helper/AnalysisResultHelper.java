@@ -3,7 +3,7 @@ package Helper;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EmailAnalysisHelper {
+public class AnalysisResultHelper {
     public List<String> urgencyFlags = new ArrayList<>();
     public List<String> sensitiveInfoFlags = new ArrayList<>();
     public List<String> behaviorFlags = new ArrayList<>();
@@ -20,7 +20,7 @@ public class EmailAnalysisHelper {
 
     @Override
     public String toString() {
-        return "EmailAnalysisResult{\n" +
+        return "AnalysisResult{\n" +
                 "Urgency Flags=" + urgencyFlags + ",\n" +
                 "Sensitive Info Requests=" + sensitiveInfoFlags + ",\n" +
                 "Suspicious Phrases=" + behaviorFlags + ",\n" +

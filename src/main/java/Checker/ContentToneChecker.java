@@ -1,6 +1,6 @@
 package Checker;
 
-import Helper.EmailAnalysisHelper;
+import Helper.AnalysisResultHelper;
 
 import java.util.List;
 
@@ -13,29 +13,24 @@ public class ContentToneChecker {
 
     // List of common urgent/pressuring phrases
     private static final String[] URGENCY_PHRASES = {
-            "act now", "urgent", "immediately", "asap",
-            "your account will be closed", "final warning",
+            "act now", "urgent", "immediately", "asap", "your account will be closed", "final warning",
             "verify now", "respond at once", "last chance"
     };
 
     // List of requests words/phrases for sensitive information
     private static final String[] SENSITIVE_REQUESTS = {
-            "password", "account number", "bank details",
-            "otp", "one-time password", "credit card",
-            "legal documents", "ic number", "nric",
-            "social security"
+            "password", "account number", "bank details", "otp", "one-time password", "credit card",
+            "legal documents", "ic number", "nric"
     };
 
     // Suspicious content indicators
     private static final String[] SUSPICIOUS_BEHAVIOR = {
-            "download now", "click the link below", "open attachment",
-            "confirm your identity", "reset your password"
+            "download now", "click the link below", "open attachment", "confirm your identity", "reset your password"
     };
 
     // Basic indicators in grammar and phrasing
     private static final String[] WRITING_RED_FLAGS = {
-            "dear customer", "kindly", "suspicious activity",
-            "we noticed unusual", "your account is locked"
+            "dear customer", "kindly", "suspicious activity", "we noticed unusual", "your account is locked"
     };
 
     // File extensions that often carry malware
@@ -44,8 +39,8 @@ public class ContentToneChecker {
     };
 
 
-    public static EmailAnalysisHelper analyzeEmail(String emailContent, List<String> attachmentNames) {
-        EmailAnalysisHelper result = new EmailAnalysisHelper();
+    public static AnalysisResultHelper analyzeEmail(String emailContent, List<String> attachmentNames) {
+        AnalysisResultHelper result = new AnalysisResultHelper();
 
         String lower = emailContent.toLowerCase();
 
@@ -85,7 +80,7 @@ public class ContentToneChecker {
 
         List<String> attachments = List.of("invoice.pdf", "security_update.exe");
 
-        EmailAnalysisHelper result = analyzeEmail(emailText, attachments);
+        AnalysisResultHelper result = analyzeEmail(emailText, attachments);
         System.out.println(result);
     }
 }
